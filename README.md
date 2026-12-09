@@ -1,5 +1,7 @@
 # SafeGuardVision
 
+[Скачать готовый EXE для Windows x64](https://github.com/glebas2310/SafeGuardVision/releases/download/windows-dark/SafeGuardVision-Dark.exe)
+
 SafeGuardVision — приложение для Windows с тёмным интерфейсом. Оно анализирует видео с камеры или из файла через MediaPipe Pose, показывает тревоги при распознавании положения лёжа и ведёт журнал событий. Arduino можно подключить через COM-порт.
 
 ## Быстрый запуск
