@@ -1,13 +1,16 @@
 @echo off
-chcp 65001 > nul
+setlocal
 cd /d "%~dp0"
-echo ========================================================
-echo                 Safe Guard Vision
-echo ========================================================
+if exist "dist\SafeGuardVision.exe" (
+    start "" "dist\SafeGuardVision.exe"
+    exit /b
+)
 if exist "SafeGuardVision.exe" (
-    echo Запуск автономного SafeGuardVision.exe...
     start "" "SafeGuardVision.exe"
+    exit /b
+)
+if exist ".venv\Scripts\python.exe" (
+    ".venv\Scripts\python.exe" launcher.py
 ) else (
-    echo Запуск через Python...
     python launcher.py
 )
