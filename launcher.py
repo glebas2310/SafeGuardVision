@@ -244,8 +244,11 @@ class SafeGuardLauncher(QMainWindow):
         self.log_message("Передача на Arduino включена." if checked else "Передача на Arduino отключена.")
 
     def browse_video(self):
-        path, _ = QFileDialog.getOpenFileName(self, "Выбор видео", str(self.base_dir),
-                                               "Видео (*.mp4 *.avi *.mov *.mkv);;Все файлы (*.*)")
+        path, _ = QFileDialog.getOpenFileName(
+            self, "Выбор видео", str(self.base_dir),
+            "Видео (*.mp4 *.avi *.mov *.mkv);;Все файлы (*.*)",
+            options=QFileDialog.Option.DontUseNativeDialog,
+        )
         if path:
             self.txt_file.setText(path)
 
@@ -407,9 +410,9 @@ class SafeGuardLauncher(QMainWindow):
 
     def log_message(self, message, level="info"):
         timestamp = datetime.datetime.now().strftime("%H:%M:%S")
-        colors = {"success": "#285d4a", "warning": "#865a16", "error": "#a32d37", "alarm": "#a32d37"}
-        color = colors.get(level, "#313b39")
-        self.console.append(f'<span style="color:#62716b">{timestamp}</span> &nbsp; '
+        colors = {"success": "#9de3c2", "warning": "#f2cd88", "error": "#ffafb6", "alarm": "#ffafb6"}
+        color = colors.get(level, "#ecf0ee")
+        self.console.append(f'<span style="color:#a7b6ae">{timestamp}</span> &nbsp; '
                             f'<span style="color:{color}">{html.escape(message)}</span>')
 
     def closeEvent(self, event):
@@ -421,14 +424,25 @@ class SafeGuardLauncher(QMainWindow):
             event.accept()
 
 
+def apply_dark_theme(app):
+    app.styleHints().setColorScheme(Qt.ColorScheme.Dark)
+    app.setStyle("Fusion")
+    palette = app.style().standardPalette()
+    role = QPalette.ColorRole
+    palette.setColor(role.Window, QColor("#202321"))
+    palette.setColor(role.Base, QColor("#1a1d1b"))
+    palette.setColor(role.AlternateBase, QColor("#282d2a"))
+    palette.setColor(role.PlaceholderText, QColor("#adbab1"))
+    palette.setColor(role.Highlight, QColor("#366550"))
+    palette.setColor(role.Accent, QColor("#366550"))
+    palette.setColor(role.HighlightedText, QColor("#ffffff"))
+    app.setPalette(palette)
+
+
 def main():
     app = QApplication(sys.argv)
     app.setApplicationName("SafeGuardVision")
-    app.setStyle("Fusion")
-    palette = app.style().standardPalette()
-    palette.setColor(QPalette.ColorRole.Highlight, QColor("#387557"))
-    palette.setColor(QPalette.ColorRole.Accent, QColor("#387557"))
-    app.setPalette(palette)
+    apply_dark_theme(app)
     window = SafeGuardLauncher()
     window.show()
     sys.exit(app.exec())
