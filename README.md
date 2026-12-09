@@ -1,28 +1,11 @@
 # SafeGuardVision
 
-[Скачать готовый EXE для Windows x64](https://github.com/glebas2310/SafeGuardVision/releases/download/windows-dark/SafeGuardVision-Dark.exe)
+SafeGuardVision анализирует видео с камеры или из файла, показывает тревогу, когда распознаёт положение лёжа, и ведёт журнал событий. Приложение работает на Windows x64.
 
-SafeGuardVision — приложение для Windows с тёмным интерфейсом. Оно анализирует видео с камеры или из файла через MediaPipe Pose, показывает тревоги при распознавании положения лёжа и ведёт журнал событий. Arduino можно подключить через COM-порт.
+## Как пользоваться
 
-## Быстрый запуск
+1. [Скачайте SafeGuardVision-Dark.exe](https://github.com/glebas2310/SafeGuardVision/releases/download/windows-dark/SafeGuardVision-Dark.exe) и откройте его.
+2. На вкладке **Источник** выберите камеру или видеофайл и нажмите **Запустить**.
+3. Смотрите события на вкладке **Журнал**. Чтобы завершить анализ, нажмите **Остановить**.
 
-В папке проекта на Windows x64 с Python 3.12 x64 выполните:
-
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe launcher.py
-```
-
-На вкладке **Источник** выберите камеру или видеофайл и нажмите **Запустить**.
-
-## Сборка EXE
-
-После создания окружения выполните:
-
-```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements-build.txt
-.\.venv\Scripts\python.exe -m PyInstaller --noconfirm SafeGuardVision.spec
-```
-
-Запустите `dist\SafeGuardVision.exe`. Для переноса настроек положите существующий `data.txt` рядом с EXE.
+Если подключена Arduino, включите её на вкладке **Сигнализация** и выберите COM-порт.
