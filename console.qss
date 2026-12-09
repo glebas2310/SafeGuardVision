@@ -1,0 +1,33 @@
+QWidget { font-family: "Segoe UI"; font-size: 14px; color: #25322e; }
+QMainWindow, QWidget#body, QScrollArea { background: #f5f6f2; }
+QLabel { background: transparent; }
+QLabel#mark { background: #244b3f; color: white; border-radius: 10px; font-size: 20px; font-weight: 700; }
+QLabel#brand { font-size: 18px; font-weight: 650; }
+QFrame#hero { background: #233b33; border-radius: 14px; }
+QFrame#hero[tone="active"] { background: #234b3f; }
+QFrame#hero[tone="alert"], QFrame#hero[tone="error"] { background: #773039; }
+QFrame#hero[tone="pulse"] { background: #68313a; }
+QLabel#eyebrow { font-size: 11px; letter-spacing: 2px; font-weight: 650; color: #c3d5cb; }
+QLabel#headline { font-size: 30px; font-weight: 600; color: #ffffff; }
+QLabel#detail { color: #e1e9e4; }
+QLabel#section { font-size: 19px; font-weight: 600; }
+QLabel#hint { color: #51645a; }
+QPushButton, QComboBox, QLineEdit { padding: 6px 12px; min-height: 20px; border: 1px solid #bdc9c1; border-radius: 7px; background: #ffffff; }
+QPushButton:hover, QComboBox:hover { background: #edf2ed; }
+QPushButton:pressed { background: #d1ded4; }
+QPushButton#primary { background: #d1eace; color: #183929; border-color: #d1eace; font-weight: 650; }
+QPushButton#primary:hover { background: #e7f7e3; }
+QPushButton#mute { background: transparent; border-color: #b8c7bc; color: white; }
+QPushButton#mute:hover { background: #465d50; }
+QPushButton:disabled, QPushButton#primary:disabled, QPushButton#mute:disabled { background: #e7ebe5; color: #69746b; border-color: #cbd3cb; }
+QFrame#hero QPushButton:disabled { background: transparent; color: #bbc6bd; border-color: #677c70; }
+QPushButton:focus, QComboBox:focus, QLineEdit:focus, QTextEdit:focus { border: 2px solid #408467; }
+QTabWidget::pane { background: #ffffff; border: 1px solid #d1dad2; border-radius: 10px; }
+QTabWidget > QWidget > QWidget { background: #ffffff; }
+QTabBar::tab { background: transparent; color: #526058; padding: 9px 13px; margin-bottom: 4px; border-bottom: 2px solid transparent; }
+QTabBar::tab:selected { color: #244e3d; border-bottom: 2px solid #377854; font-weight: 650; }
+QTabBar::tab:hover { background: #e9eee7; }
+QCheckBox, QRadioButton { spacing: 8px; padding: 3px 0; }
+QTextEdit { background: #fafbf8; border: 1px solid #d4dcd5; border-radius: 6px; padding: 8px; selection-background-color: #c4dfce; selection-color: #143e25; }
+QComboBox:disabled, QLineEdit:disabled { color: #717971; background: #f0f2ee; }
+QToolTip { color: #fff; background: #243b32; }

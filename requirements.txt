@@ -1,7 +1,7 @@
-# Safe Guard Vision - Core Dependencies
-PyQt6>=6.6.0
-pyserial>=3.5
-opencv-python>=4.8.0
-mediapipe>=0.10.14
-numpy>=1.24.0
-pyinstaller>=6.0.0
+# Windows x64, CPython 3.12. MediaPipe Solutions Pose.
+mediapipe==0.10.21
+opencv-contrib-python==4.11.0.86
+numpy==1.26.4
+PyQt6==6.11.0
+PyQt6-Qt6==6.11.2
+pyserial==3.5
